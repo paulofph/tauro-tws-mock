@@ -47,7 +47,7 @@ keeps `contact_mode_cap` (default 3) and returns one offer per contract. Each of
 (`contract_id`, `vertrag_vertragsnummer`, `vertrag_vertragstitel`, `profile_contact_id`). The pricing API
 passes `metadata` through on the offer's product. The portal block uses `context_params` to override
 the context params configured on the block with the same key (keys the block doesn't configure are
-ignored), and to fill its offer label template, e.g. `{{vertrag_vertragstitel}}`.
+ignored) and forwards them to the journey.
 `source` is only a placeholder in this mode. `/requests` shows `mode: contact|contract`.
 
 Each offer carries the TWS fields from MEP-51 in `metadata`: `tws_rank`, `do_offer`,

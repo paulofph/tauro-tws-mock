@@ -127,7 +127,7 @@ const contactRecommendationsFor = (context = {}, fixtures = loadFixtures()) => {
           contact_rank: i + 1,
           kundenwert_clv: c.kundenwert_clv,
           // Journey context params for this offer: they override the params with the same key
-          // configured on the portal block (and fill its offer label template).
+          // configured on the portal block. Keys the block doesn't configure are ignored.
           context_params: {
             contract_id: c._id,
             vertrag_vertragsnummer: c.contract_number,

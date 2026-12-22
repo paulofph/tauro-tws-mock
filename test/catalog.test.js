@@ -1,0 +1,44 @@
+const test = require('node:test')
+const assert = require('node:assert')
+const { recommendationsFor } = require('../catalog')
+const fixtures = require('../fixtures.json')
+
+test('no proactive flag → no offers', () => {
+  const r = recommendationsFor({ contract: { _id: 'a', contract_number: 'V-1' } }, fixtures)
+  assert.equal(r.offers.length, 0)
+  assert.ok(r.source.price)
+})
+
+test('flagged power contract → one offer with TWS-style metadata', () => {
+  const r = recommendationsFor({ contract: { _id: 'b', contract_number: 'V-2', proaktiver_tarifwechsel: true } }, fixtures)
+  assert.equal(r.offers.length, 1)
+  assert.equal(r.offers[0].metadata.tws_rank, 1)
+  assert.match(r.offers[0].id, /^bn-strom-/)
+})
+
+test('gas contract gets gas offers', () => {
+  const r = recommendationsFor({ contract: { _id: 'c', _title: 'Erdgas Musterstr.', proaktiver_tarifwechsel: true } }, fixtures)
+  assert.match(r.offers[0].id, /^bn-gas-/)
+})
+
+test('per-contract override wins', () => {
+  const f = { ...fixtures, contracts: { 'V-9': { offers: ['bn-strom-flex', 'bn-strom-fix24'] } } }
+  const r = recommendationsFor({ contract: { contract_number: 'V-9' } }, f)
+  assert.deepEqual(r.offers.map((o) => o.id), ['bn-strom-flex', 'bn-strom-fix24'])
+})
+
+test('branch decides the commodity even if the title does not say gas', () => {
+  const r = recommendationsFor({ contract: { _id: 'g', _title: 'Vertrag 123', branch: 'gas', proaktiver_tarifwechsel: true } }, fixtures)
+  assert.match(r.offers[0].id, /^bn-gas-/)
+})
+
+test('contact mode: eligible contracts by CLV, capped at 3, tagged with their contract', () => {
+  const { contactRecommendationsFor, isContactMode } = require('../catalog')
+  const context = { contract: {}, contact: { _id: 'd6c059a7-c5a4-4a13-9ea9-e009d066ec48' } }
+  assert.ok(isContactMode(context))
+  const r = contactRecommendationsFor(context, fixtures)
+  assert.deepEqual(r.offers.map((o) => o.metadata.contract_number), ['SIM-BN-04', 'SIM-BN-01', 'SIM-BN-02'])
+  assert.match(r.offers[2].id, /^bn-gas-/)
+  assert.equal(r.offers[0].metadata.contract_label, 'Strom · Emmendingen (SIM-BN-04)')
+  assert.ok(r.source.price)
+})

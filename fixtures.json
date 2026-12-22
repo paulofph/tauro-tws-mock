@@ -1,0 +1,129 @@
+{
+  "require_flag": true,
+  "offers_per_contract": 1,
+  "catalog": {
+    "power": {
+      "default_consumption": 2500,
+      "source": {
+        "id": "bn-strom-basis",
+        "name": "Strom Basis (aktueller Tarif)",
+        "description": "Dein aktueller Stromtarif",
+        "unit": "kWh",
+        "unit_net": 0.3361
+      },
+      "offers": [
+        {
+          "id": "bn-strom-fix24",
+          "name": "Strom Fix 24",
+          "description": "24 Monate Preisgarantie",
+          "features": [
+            "24 Monate Preisgarantie",
+            "100 % Ökostrom"
+          ],
+          "unit": "kWh",
+          "unit_net": 0.2857
+        },
+        {
+          "id": "bn-strom-oeko12",
+          "name": "Strom Öko 12",
+          "description": "Regionaler Ökostrom, 12 Monate Preisgarantie",
+          "features": [
+            "Regionaler Ökostrom",
+            "12 Monate Preisgarantie"
+          ],
+          "unit": "kWh",
+          "unit_net": 0.2941
+        },
+        {
+          "id": "bn-strom-flex",
+          "name": "Strom Flex",
+          "description": "Monatlich kündbar",
+          "features": [
+            "Monatlich kündbar"
+          ],
+          "unit": "kWh",
+          "unit_net": 0.3025
+        }
+      ]
+    },
+    "gas": {
+      "default_consumption": 12000,
+      "source": {
+        "id": "bn-gas-basis",
+        "name": "Gas Basis (aktueller Tarif)",
+        "description": "Dein aktueller Gastarif",
+        "unit": "kWh",
+        "unit_net": 0.1176
+      },
+      "offers": [
+        {
+          "id": "bn-gas-fix24",
+          "name": "Gas Fix 24",
+          "description": "24 Monate Preisgarantie",
+          "features": [
+            "24 Monate Preisgarantie"
+          ],
+          "unit": "kWh",
+          "unit_net": 0.0924
+        },
+        {
+          "id": "bn-gas-klima12",
+          "name": "Gas Klima 12",
+          "description": "CO2-kompensiert, 12 Monate Preisgarantie",
+          "features": [
+            "CO2-kompensiert",
+            "12 Monate Preisgarantie"
+          ],
+          "unit": "kWh",
+          "unit_net": 0.0975
+        }
+      ]
+    }
+  },
+  "contracts": {},
+  "contact_mode_cap": 3,
+  "contacts": {
+    "d6c059a7-c5a4-4a13-9ea9-e009d066ec48": [
+      {
+        "_id": "fd2944d7-d0c9-4e95-bec4-c78ba1395098",
+        "contract_number": "SIM-BN-01",
+        "branch": "power",
+        "label": "Strom · Freiburg im Breisgau (SIM-BN-01)",
+        "proaktiver_tarifwechsel": true,
+        "kundenwert_clv": 1200
+      },
+      {
+        "_id": "26bfd2ea-c17b-4955-8d89-a29358a2f6f7",
+        "contract_number": "SIM-BN-02",
+        "branch": "gas",
+        "label": "Gas · Freiburg im Breisgau (SIM-BN-02)",
+        "proaktiver_tarifwechsel": true,
+        "kundenwert_clv": 900
+      },
+      {
+        "_id": "90d42f07-d819-4343-a82c-b5cc21322e50",
+        "contract_number": "SIM-BN-03",
+        "branch": "power",
+        "label": "Strom · Lörrach (SIM-BN-03)",
+        "proaktiver_tarifwechsel": true,
+        "kundenwert_clv": 450
+      },
+      {
+        "_id": "522fb952-9782-474e-979d-43ac27629a01",
+        "contract_number": "SIM-BN-04",
+        "branch": "power",
+        "label": "Strom · Emmendingen (SIM-BN-04)",
+        "proaktiver_tarifwechsel": true,
+        "kundenwert_clv": 2100
+      },
+      {
+        "_id": "5f07e00d-77e9-4e5b-af7b-d102f5f1a306",
+        "contract_number": "SIM-BN-05",
+        "branch": "gas",
+        "label": "Gas · Offenburg (SIM-BN-05)",
+        "proaktiver_tarifwechsel": false,
+        "kundenwert_clv": 300
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tauro-tws-mock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temporary stand-in for Badenova's TWS / external product catalog (PDI-2821). Dev only, fake data.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

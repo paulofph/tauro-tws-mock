@@ -81,6 +81,11 @@ const recommendationsFor = (context = {}, fixtures = loadFixtures()) => {
 
   const offers = offerTemplates.map((tpl, i) =>
     toProduct(tpl, consumption, {
+      // Selling point badge and price difference to the source (what the customer pays today)
+      highlight_config: tpl.highlight_config || {
+        unique_selling_point: tpl.features?.[0],
+        total: { enabled: true, format: 'absolute', only_if_better: false }
+      },
       ...(i === 0 && {
         recommendation_settings: {
           is_recommended: true,

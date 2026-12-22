@@ -47,3 +47,10 @@ test('contact mode: eligible contracts by CLV, capped at 3, with their journey c
   })
   assert.ok(r.source.price)
 })
+
+test('offers carry a highlight config: selling point and price difference', () => {
+  const r = recommendationsFor({ contract: { _id: 'h', branch: 'power', proaktiver_tarifwechsel: true } }, fixtures)
+  assert.equal(r.offers[0].highlight_config.unique_selling_point, r.offers[0].features[0])
+  assert.equal(r.offers[0].highlight_config.total.enabled, true)
+  assert.equal(r.source.highlight_config, undefined)
+})

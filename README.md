@@ -47,7 +47,10 @@ keeps `contact_mode_cap` (default 3) and returns one offer per contract. Each of
 (`contract_id`, `vertrag_vertragsnummer`, `vertrag_vertragstitel`, `profile_contact_id`). The pricing API
 passes `metadata` through on the offer's product. The portal forwards every
 `context_params` entry to the journey, replacing a param configured on the block with the same key.
-`source` is only a placeholder in this mode. `/requests` shows `mode: contact|contract`.
+`source` is only a placeholder in this mode.
+
+Every offer carries a `highlight_config`: its first feature as the selling point badge, and the price
+difference to `source` (`total.enabled`). Set `highlight_config` on an offer in `fixtures.json` to override it. `/requests` shows `mode: contact|contract`.
 
 Each offer carries the TWS fields from MEP-51 in `metadata`: `tws_rank`, `do_offer`,
 `rule_passed`. There is deliberately **no CLV**: that is the gap PDI-2821 is about.

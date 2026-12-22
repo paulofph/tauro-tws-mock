@@ -32,13 +32,18 @@ test('branch decides the commodity even if the title does not say gas', () => {
   assert.match(r.offers[0].id, /^bn-gas-/)
 })
 
-test('contact mode: eligible contracts by CLV, capped at 3, tagged with their contract', () => {
+test('contact mode: eligible contracts by CLV, capped at 3, with their journey context params', () => {
   const { contactRecommendationsFor, isContactMode } = require('../catalog')
   const context = { contract: {}, contact: { _id: 'd6c059a7-c5a4-4a13-9ea9-e009d066ec48' } }
   assert.ok(isContactMode(context))
   const r = contactRecommendationsFor(context, fixtures)
-  assert.deepEqual(r.offers.map((o) => o.metadata.contract_number), ['SIM-BN-04', 'SIM-BN-01', 'SIM-BN-02'])
+  assert.deepEqual(r.offers.map((o) => o.metadata.context_params.vertrag_vertragsnummer), ['SIM-BN-04', 'SIM-BN-01', 'SIM-BN-02'])
   assert.match(r.offers[2].id, /^bn-gas-/)
-  assert.equal(r.offers[0].metadata.contract_label, 'Strom · Emmendingen (SIM-BN-04)')
+  assert.deepEqual(r.offers[0].metadata.context_params, {
+    contract_id: '522fb952-9782-474e-979d-43ac27629a01',
+    vertrag_vertragsnummer: 'SIM-BN-04',
+    vertrag_vertragstitel: 'Strom · Emmendingen (SIM-BN-04)',
+    profile_contact_id: 'd6c059a7-c5a4-4a13-9ea9-e009d066ec48'
+  })
   assert.ok(r.source.price)
 })

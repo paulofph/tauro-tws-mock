@@ -43,8 +43,11 @@ Every endpoint except `/health` needs the `x-mock-token` header, e.g.
 contract (`contract: {}`), the mock takes the contact's contracts from `fixtures.contacts[<contact _id>]`,
 keeps the ones with `proaktiver_tarifwechsel: true`, sorts them by `kundenwert_clv` (highest first),
 keeps `contact_mode_cap` (default 3) and returns one offer per contract. Each offer's `metadata` carries
-`contract_id`, `contract_number`, `contract_label`, `kundenwert_clv` and `contact_rank`; the pricing API
-passes `metadata` through on the offer's product, where the portal reads `contract_id` / `contract_label`.
+`contact_rank`, `kundenwert_clv` and `context_params`: the journey context params for that offer
+(`contract_id`, `vertrag_vertragsnummer`, `vertrag_vertragstitel`, `profile_contact_id`). The pricing API
+passes `metadata` through on the offer's product. The portal block uses `context_params` to override
+the context params configured on the block with the same key (keys the block doesn't configure are
+ignored), and to fill its offer label template, e.g. `{{vertrag_vertragstitel}}`.
 `source` is only a placeholder in this mode. `/requests` shows `mode: contact|contract`.
 
 Each offer carries the TWS fields from MEP-51 in `metadata`: `tws_rank`, `do_offer`,

@@ -45,9 +45,8 @@ keeps the ones with `proaktiver_tarifwechsel: true`, sorts them by `kundenwert_c
 keeps `contact_mode_cap` (default 3) and returns one offer per contract. Each offer's `metadata` carries
 `contact_rank`, `kundenwert_clv` and `context_params`: the journey context params for that offer
 (`contract_id`, `vertrag_vertragsnummer`, `vertrag_vertragstitel`, `profile_contact_id`). The pricing API
-passes `metadata` through on the offer's product. The portal block uses `context_params` to override
-the context params configured on the block with the same key (keys the block doesn't configure are
-ignored) and forwards them to the journey.
+passes `metadata` through on the offer's product. The portal forwards every
+`context_params` entry to the journey, replacing a param configured on the block with the same key.
 `source` is only a placeholder in this mode. `/requests` shows `mode: contact|contract`.
 
 Each offer carries the TWS fields from MEP-51 in `metadata`: `tws_rank`, `do_offer`,

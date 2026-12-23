@@ -122,16 +122,11 @@ const contactRecommendationsFor = (context = {}, fixtures = loadFixtures()) => {
     .slice(0, cap)
 
   const offers = picked.flatMap((c, i) => {
-    const { source: current, offers: [offer] = [] } = recommendationsFor(
-      { contract: c },
-      { ...fixtures, require_flag: false, offers_per_contract: 1 }
-    )
+    const [offer] = recommendationsFor({ contract: c }, { ...fixtures, require_flag: false, offers_per_contract: 1 }).offers
     if (!offer) return []
     return [
       {
         ...offer,
-        // This contract's current tariff: the portal compares the offer with it (price difference)
-        source: current,
         metadata: {
           ...offer.metadata,
           contact_rank: i + 1,
@@ -149,7 +144,7 @@ const contactRecommendationsFor = (context = {}, fixtures = loadFixtures()) => {
     ]
   })
 
-  // The response format still needs a source product; in contact mode each offer brings its own.
+  // The response format still needs a source product; in contact mode it is only a placeholder.
   const source = toProduct(fixtures.catalog.power.source, fixtures.catalog.power.default_consumption)
 
   return { source, offers }

@@ -39,8 +39,6 @@ test('contact mode: eligible contracts by CLV, capped at 3, with their journey c
   const r = contactRecommendationsFor(context, fixtures)
   assert.deepEqual(r.offers.map((o) => o.metadata.context_params.vertrag_vertragsnummer), ['SIM-BN-04', 'SIM-BN-01', 'SIM-BN-02'])
   assert.match(r.offers[2].id, /^bn-gas-/)
-  // Each offer brings its contract's current tariff
-  assert.deepEqual(r.offers.map((o) => o.source.id), ['bn-strom-basis', 'bn-strom-basis', 'bn-gas-basis'])
   assert.deepEqual(r.offers[0].metadata.context_params, {
     contract_id: '522fb952-9782-474e-979d-43ac27629a01',
     vertrag_vertragsnummer: 'SIM-BN-04',
